@@ -25,6 +25,10 @@
 | [novelty.md](novelty.md) | Every search made for prior work, with its date |
 | [tools-used.md](tools-used.md) | How AI and other tools were used |
 
+The [rehearsal](../rehearsal/README.md) has a finished
+[report](../rehearsal/report/main.tex) and [script](../rehearsal/script.md) in
+the same order, as an example of how each section reads when it is filled in.
+
 ## Check it
 
 ```bash

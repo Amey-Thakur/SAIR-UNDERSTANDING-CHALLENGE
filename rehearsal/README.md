@@ -7,6 +7,8 @@
 [Back to the repository](../README.md) &nbsp;·&nbsp;
 [The geometry](../src/picture/) &nbsp;·&nbsp;
 [The algebra in Lean](lean/Rearrangement.lean) &nbsp;·&nbsp;
+[The report](report/main.tex) &nbsp;·&nbsp;
+[The script](script.md) &nbsp;·&nbsp;
 [Documentation](../docs/README.md)
 
 </div>
@@ -49,6 +51,11 @@ the four sides are still equal, and the outer figure is not a square.
 
 Move a single mark and the symmetry goes too. Two of the middle sides change
 length, and there is no single `c` left to square.
+
+Some symmetry is not enough either. Mark a hexagon of side 5 at 2 and at 1 in
+turn. A third of a turn still carries it onto itself, and the squared sides of
+the middle figure are 13 and 28 alternately. The turn has to be the one that
+takes each side to the next.
 
 ## The key idea
 
@@ -125,6 +132,7 @@ chosen, and again when something has been found.
 | :--- | :--- | :--- |
 | The two arrangements fill the same square with no gap and no overlap | [slide.py](../src/picture/slide.py) | Exact, for chosen `a` and `b` |
 | The middle figure is regular, for 3, 4 and 6 sides | [turns.py](../src/picture/turns.py) | Exact, for chosen `a` and `b` |
+| The hexagon marked at 2 and 1 has a middle that is not regular | [test_picture.py](../tests/test_picture.py) | Exact, for that hexagon |
 | The three identities follow from the counts | [Rearrangement.lean](lean/Rearrangement.lean) | Proved, for all integers `a` and `b` |
 | The general formula, for stars of up to 15 points | [test_picture.py](../tests/test_picture.py) | Floating point, one pair of lengths |
 
@@ -137,3 +145,12 @@ python -m pytest tests/test_picture.py -q
 cd rehearsal/lean
 lean Rearrangement.lean
 ```
+
+## The texts an entry needs
+
+| Text | Purpose |
+| :--- | :--- |
+| [report/main.tex](report/main.tex) | The argument above as a short paper, with a proof of each step. It builds within the ten pages an entry is allowed |
+| [script.md](script.md) | The same argument as about five minutes of narration, to be read aloud once with a clock |
+
+There is no video of the rehearsal. The first recording belongs to the entry.

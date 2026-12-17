@@ -26,6 +26,7 @@
 | :--- | :--- |
 | [method/choosing.md](method/choosing.md) | How one problem is picked from the list in ten days |
 | [method/novelty.md](method/novelty.md) | How a question is checked against what is already known |
+| [method/recording.md](method/recording.md) | How the video is timed, recorded and measured |
 
 ## 3. What is not settled
 

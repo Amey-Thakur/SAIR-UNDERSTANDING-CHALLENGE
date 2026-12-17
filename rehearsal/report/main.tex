@@ -1,0 +1,260 @@
+% ==============================================================================
+% File: main.tex
+% Description: The rehearsal written up in the shape the challenge asks for, in
+%   the same order as entry/report/main.tex. Nothing in it is new and it says
+%   so. It exists so that a report has been written, built and measured once
+%   before a real one is due.
+% Usage: tectonic main.tex
+% ==============================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[colorlinks,allcolors=SairBurgundy]{hyperref}
+
+\definecolor{SairBurgundy}{HTML}{340825}
+\definecolor{SairShade}{HTML}{E9DDE4}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{Why the middle is a square\\
+  \large A rehearsal for the Understanding Challenge, Season 1}
+\author{Amey Thakur\\
+  \small ORCID \href{https://orcid.org/0000-0001-5644-1575}{0000-0001-5644-1575}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A familiar rearrangement proof of the theorem of Pythagoras leaves
+one step unsaid: why the tilted figure in the middle is a square. The reason is
+a symmetry, and the symmetry does not depend on having four sides. Moving it to
+other regular polygons gives one identity for each, and together they give the
+law of cosines. All of this is known. The report is a practice run and not an
+entry.
+\end{abstract}
+
+\section{The result}
+
+\begin{theorem}[Pythagoras]\label{thm:pythagoras}
+In a right triangle with legs $a$ and $b$ and hypotenuse $c$, $a^2+b^2=c^2$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62, line join=round]
+  % The coordinates are those of src/picture/slide.py with a = 2 and b = 3,
+  % which run down the page, so the vertical axis is reversed here.
+  \begin{scope}[yscale=-1]
+    \foreach \t in {{(2,0)--(5,0)--(5,2)}, {(2,0)--(2,2)--(5,2)},
+                    {(2,2)--(0,2)--(0,5)}, {(2,2)--(2,5)--(0,5)}}
+      \filldraw[fill=SairShade, draw=SairBurgundy] \t -- cycle;
+    \draw[SairBurgundy, thick] (0,0) rectangle (5,5);
+    \node at (1,1) {$a^2$};
+    \node at (3.5,3.5) {$b^2$};
+  \end{scope}
+  \begin{scope}[xshift=8cm, yscale=-1]
+    \foreach \t in {{(2,0)--(5,0)--(5,2)}, {(0,3)--(0,5)--(3,5)},
+                    {(2,0)--(0,0)--(0,3)}, {(5,2)--(5,5)--(3,5)}}
+      \filldraw[fill=SairShade, draw=SairBurgundy] \t -- cycle;
+    \draw[SairBurgundy, thick] (0,0) rectangle (5,5);
+    \node at (2.5,2.5) {$c^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Four copies of one right triangle in a square of side $a+b$. Three of
+them slide from the first arrangement to the second, and none of them turns.}
+\label{fig:slide}
+\end{figure}
+
+\noindent The proof is Figure~\ref{fig:slide}. The four triangles cover the same
+area in both arrangements, so what they leave uncovered is the same too: the
+squares on $a$ and $b$ in the first, and the figure in the middle in the second.
+If that figure is a square of side $c$, the theorem follows.
+
+\section{Why it is true}
+
+\subsection{The hardest step}
+
+Each side of the middle figure is the hypotenuse of the same triangle, so all
+four are equal. That makes it a rhombus, and a rhombus of side $c$ need not have
+area $c^2$. The step that needs a reason is the right angle.
+
+\subsection{The key idea}
+
+Go round the outer square in one direction. Each side is marked at distance $a$
+from the corner where it begins. A quarter turn about the centre takes each side
+to the next, and therefore each mark to the next. Nothing in that sentence needs
+four sides.
+
+\begin{lemma}\label{lem:regular}
+Let $P$ be a regular $n$-gon with side $a+b$, where $a,b>0$. Go round it in one
+direction and mark each side at distance $a$ from the vertex where it begins.
+The $n$ marks are the vertices of a regular $n$-gon.
+\end{lemma}
+
+\begin{proof}
+Let $\rho$ be the rotation by $2\pi/n$ about the centre of $P$ that takes each
+vertex to the next. It takes each side to the next with its direction, and it
+preserves distance, so it takes each mark to the next. The marks are therefore
+the images of one point under the powers of a rotation of order $n$. That point
+is not the centre, so the images are the vertices of a regular $n$-gon.
+\end{proof}
+
+\noindent For $n=4$ this is the missing step, and Theorem~\ref{thm:pythagoras}
+is proved.
+
+\begin{remark}
+The turn has to be the one that takes each side to the \emph{next}. Mark a
+regular hexagon of side $5$ alternately at distance $2$ and distance $1$. A
+third of a turn still carries the picture onto itself, and the middle figure is
+not regular: its squared sides are $13, 28, 13, 28, 13, 28$.
+\end{remark}
+
+\section{What comes next}
+
+\subsection{The question}
+
+\begin{question}
+If $c$ is the side of the $n$-gon in the middle, how does $c$ depend on $a$, $b$
+and $n$?
+\end{question}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round]
+  \foreach \n/\x/\start/\r in {3/0/210/1.5, 4/4.6/225/1.5, 6/9.2/240/1.45} {
+    \begin{scope}[xshift=\x cm]
+      \foreach \i in {0,...,\n}
+        \coordinate (P\i) at ({\start+360*\i/\n}:\r);
+      \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,\numexpr\n-1\relax}
+        \coordinate (M\i) at ($(P\i)!0.4!(P\j)$);
+      \fill[SairShade] (P0) \foreach \i in {1,...,\numexpr\n-1\relax} {-- (P\i)} -- cycle;
+      \filldraw[fill=white, draw=SairBurgundy, thick] (M0)
+        \foreach \i in {1,...,\numexpr\n-1\relax} {-- (M\i)} -- cycle;
+      \draw[SairBurgundy] (P0)
+        \foreach \i in {1,...,\numexpr\n-1\relax} {-- (P\i)} -- cycle;
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{The same construction with three, four and six sides, for $a=2$ and
+$b=3$. The shaded corners are congruent in each figure.}
+\label{fig:polygons}
+\end{figure}
+
+\subsection{What was found}
+
+\begin{proposition}\label{prop:polygon}
+With $\theta=2\pi/n$, the angle turned at each corner,
+\[
+  c^2 = a^2+b^2+2ab\cos\theta .
+\]
+\end{proposition}
+
+\begin{proof}
+By similarity the area of a regular $n$-gon of side $s$ is $\kappa s^2$, where
+$\kappa=\tfrac n4\cot\tfrac\theta2$. Each corner is a triangle with sides $a$ and
+$b$ enclosing $\pi-\theta$, so its area is $\tfrac12 ab\sin\theta$. The corners
+and the middle figure fill $P$, which gives
+\[
+  \kappa(a+b)^2=\kappa c^2+\tfrac n2\,ab\sin\theta .
+\]
+Divide by $\kappa$ and use $\tan\tfrac\theta2=(1-\cos\theta)/\sin\theta$:
+\[
+  c^2=(a+b)^2-2ab\sin\theta\tan\tfrac\theta2=(a+b)^2-2ab(1-\cos\theta). \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The half-angle formula must not be taken from $\sin^2\theta+\cos^2\theta=1$,
+which is the theorem being proved. It can be read off a semicircle instead. Let
+$AB$ be a diameter of a unit circle with centre $O$, let $P$ be the point of the
+circle with angle $AOP=\theta$, and let $H$ be the foot of the perpendicular from
+$P$ to $AB$. The angle $PBA$ is $\tfrac\theta2$, and so is $HPA$, since each makes
+a right angle with $PAB$. In the triangle $HPA$ its tangent is
+$HA/HP=(1-\cos\theta)/\sin\theta$.
+\end{remark}
+
+\noindent Three of the polygons sit on a lattice, and for them the count can be
+made in whole units (Table~\ref{tab:cases}).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Outer figure & What fills it & Identity & $c^2$ for $a=2$, $b=3$\\
+\midrule
+Triangle & $(a+b)^2=c^2+3ab$ & $c^2=a^2+b^2-ab$ & $7$\\
+Square & $(a+b)^2=c^2+2ab$ & $c^2=a^2+b^2$ & $13$\\
+Hexagon & $6(a+b)^2=6c^2+6ab$ & $c^2=a^2+b^2+ab$ & $19$\\
+\bottomrule
+\end{tabular}
+\caption{The triangle and the hexagon are counted in equilateral triangles of
+side one, the square in unit squares.}
+\label{tab:cases}
+\end{table}
+
+\begin{proposition}\label{prop:all}
+Let $0<\theta<\pi$, and let $c$ be the third side of a triangle with sides $a$
+and $b$ enclosing $\pi-\theta$. Then $c^2=a^2+b^2+2ab\cos\theta$.
+\end{proposition}
+
+\begin{proof}
+First let $\theta=2\pi k/n$ with $0<2k<n$. Going round $n$ corners and turning by
+$\theta$ at each draws a closed star. With signed area, in which a region that
+the path winds round twice counts twice, cutting off the corners is an identity
+between sums over the vertices, so the proof of
+Proposition~\ref{prop:polygon} applies word for word.
+
+These angles are dense in $(0,\pi)$. Turning the side of length $b$ through an
+angle $\delta$ moves its end by at most $b\,|\delta|$, so $c$ changes by at most
+$b\,|\delta|$ and is continuous in $\theta$. Both sides are continuous and agree
+on a dense set, so they agree everywhere.
+\end{proof}
+
+\subsection{Is it new?}
+
+No. With $C=\pi-\theta$, Proposition~\ref{prop:all} reads
+$c^2=a^2+b^2-2ab\cos C$, the law of cosines, which is in Euclid as Propositions
+12 and 13 of Book II~\cite{euclid}. The question grew out of the idea and was
+answered, and it does not meet the rule that something must be new. A real entry
+would go back to the question at this point.
+
+\section{What is not claimed}
+
+No result here is new. The exact computations cover chosen values of $a$ and $b$
+in three polygons, and the Lean file covers the algebra from the counts in
+Table~\ref{tab:cases} to the identities. Neither checks
+Lemma~\ref{lem:regular} or Proposition~\ref{prop:all}, which rest on the proofs
+above.
+
+\section*{Checking this report}
+
+The code is in the repository
+\href{https://github.com/Amey-Thakur/SAIR-UNDERSTANDING-CHALLENGE}{Amey-Thakur/SAIR-UNDERSTANDING-CHALLENGE}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\verb|python -m src.picture.turns| & the three cases, in exact arithmetic\\
+\verb|python -m pytest tests -q| & the two arrangements, the cases and the stars\\
+\verb|lean rehearsal/lean/Rearrangement.lean| & the algebra, for all integers $a$ and $b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{euclid} T. L. Heath, \emph{The Thirteen Books of Euclid's Elements},
+  2nd ed., Cambridge University Press, 1926.
+\end{thebibliography}
+
+\end{document}

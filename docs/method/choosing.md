@@ -39,10 +39,18 @@ Any one of these removes a problem, whatever it scored.
 
 ## The shortlist
 
-Filled in once the list is published.
+Filled in once the list is published. One command reads every problem page,
+prints the table with the facts in place and the scores empty, and starts a
+private note for each problem:
 
-| Problem | Idea | Step | Reach | Room | Evidence | Audience | Total | Stopped by |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+```bash
+git clone https://github.com/SAIRcompetition/understanding-challenge-season1
+python -m src.harness.problems understanding-challenge-season1/problems --notes private
+```
+
+A page that does not follow the published form is named, so that no problem is
+left out unnoticed. The notes go into a folder that git ignores, and a note that
+already exists is never overwritten.
 
 ## The rehearsal, scored the same way
 

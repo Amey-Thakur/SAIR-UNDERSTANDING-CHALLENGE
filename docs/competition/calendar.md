@@ -17,14 +17,14 @@ can move.
 
 | Dates | Work | Finished when |
 | :--- | :--- | :--- |
-| To **10 January** | Set up the method, the templates and the checker. Propose a problem if one is worth proposing | The rehearsal runs from start to finish |
-| **10 January** to 12 January | Read every problem page on the list | Each has a line in the shortlist table |
+| To **10 January** | Read the [rehearsal script](../../rehearsal/script.md) aloud with a clock. Propose a problem if one is worth proposing | The reading speed is known |
+| **10 January** to 12 January | Run the [list reader](../method/choosing.md#the-shortlist), then read every problem page | Each has a line in the shortlist table |
 | 13 to 18 January | Take three problems as far as a first key idea and a first question | Each has been searched for once |
 | 19 January | Choose, and select it on the platform, a day before **20 January** | `entry.json` names the problem |
 | 20 January to 2 February | **Understand.** Rewrite the proof without the source, then find where it breaks | The hardest step has an example that fails without it |
 | 3 to 16 February | **Discover.** Work on the question, search again, gather evidence | Each claim is labelled proved, computed or conjectured |
 | 17 to 23 February | Write the report | Ten pages or fewer, with nothing left to write |
-| 24 February to 1 March | Fit the script to time, record, edit | The video measures under 15 minutes |
+| 24 February to 1 March | Fit the script to time, [record](../method/recording.md), edit | The video measures under 15 minutes |
 | 2 to 4 March | Run the checker, have someone else watch and read, submit | `check_entry` exits with 0 |
 | **5 March** | Held back | Nothing is planned for this day |
 

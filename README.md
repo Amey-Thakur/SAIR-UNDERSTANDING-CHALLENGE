@@ -137,7 +137,8 @@ one, and the square in unit squares.
 > law of cosines at 60, 90 and 120 degrees. It is a rehearsal: a small case
 > where the method can be seen working, including the step where a question
 > fails the novelty rule. [The rehearsal](rehearsal/README.md) follows it to
-> the end.
+> the end, with a [report](rehearsal/report/main.tex) and a
+> [script](rehearsal/script.md) in the form an entry takes.
 
 <br>
 
@@ -150,7 +151,7 @@ Team **AMEY**, `UCS01-T00001`, one member. Read on 16 December 2026.
 | Registration | Done |
 | Problem | Waiting for the official list, due 10 January 2027 |
 | Key idea, question, findings | Not started, because there is no problem yet |
-| Video and report | Templates and a checker are ready |
+| Video and report | Templates, a checker and one rehearsed example of each text are ready |
 
 The checker reports the same state from the files themselves:
 
@@ -168,11 +169,11 @@ This repository holds the independent parts.
 
 | Path | What it holds |
 | :--- | :--- |
-| **[docs/](docs/README.md)** | The rules read closely, the working calendar, how a problem is chosen and how novelty is checked |
-| **[rehearsal/](rehearsal/README.md)** | The method on one small theorem, with the geometry checked in Python and the algebra in Lean |
+| **[docs/](docs/README.md)** | The rules read closely, the working calendar, how a problem is chosen, how novelty is checked and how the video is recorded |
+| **[rehearsal/](rehearsal/README.md)** | The method on one small theorem, with a report, a narration script, the geometry checked in Python and the algebra in Lean |
 | **[entry/](entry/README.md)** | The entry itself: report, narration script, novelty log and statement of tools |
 | **[src/picture/](src/picture/)** | The geometry of the rehearsal, in exact arithmetic |
-| **[src/harness/](src/harness/)** | The entry checker and the narration timer |
+| **[src/harness/](src/harness/)** | The entry checker, the narration timer and the reader for the official problem list |
 | [tests/](tests/) | What is actually verified, run with `python -m pytest` |
 
 <br>
@@ -204,7 +205,14 @@ lean Rearrangement.lean
 Time the narration before recording it:
 
 ```bash
-python -m src.harness.time_script entry/script.md
+python -m src.harness.time_script rehearsal/script.md
+```
+
+Turn the official problem list into a shortlist, once it is published:
+
+```bash
+git clone https://github.com/SAIRcompetition/understanding-challenge-season1
+python -m src.harness.problems understanding-challenge-season1/problems
 ```
 
 The cards are generated. The first follows the competition's own artwork and is

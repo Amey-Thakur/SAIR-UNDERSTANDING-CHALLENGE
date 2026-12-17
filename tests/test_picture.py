@@ -50,6 +50,20 @@ def test_a_mark_off_the_side_is_refused(a, b):
         turns.figure(4, a, b)
 
 
+def test_a_turn_that_skips_a_side_is_not_enough():
+    """The counterexample in the rehearsal. With marks at 2 and 1 in turn, a
+    third of a turn still carries the hexagon onto itself, and the middle
+    figure is not regular."""
+    outer, turn = turns.figure(6, 2, 3).outer, turns.TURN[6]
+    along, marks = (F(1), F(0)), []
+    for i, corner in enumerate(outer):
+        marks.append(turns.add(corner, turns.scale(F(2 - i % 2), along)))
+        along = turn(along)
+    sides = [turns.sub(marks[(i + 1) % 6], marks[i]) for i in range(6)]
+    assert all(turn(turn(sides[i])) == sides[(i + 2) % 6] for i in range(6))
+    assert [turns.norm(s, 6) for s in sides] == [13, 28] * 3
+
+
 def test_a_corner_of_the_right_area_and_the_wrong_shape_is_refused(monkeypatch):
     good = turns.figure(4, 2, 3)
     (p, q, r), rest = good.corners[0], good.corners[1:]
