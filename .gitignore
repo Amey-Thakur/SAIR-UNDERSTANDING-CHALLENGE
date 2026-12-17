@@ -1,0 +1,55 @@
+# UNDERSTANDING-CHALLENGE
+# Exclusion patterns for local development and system-generated artifacts
+
+# System files
+[Tt]humbs.db
+[Dd]esktop.ini
+.DS_Store
+
+# Environment and workspace configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.class
+.pytest_cache/
+.venv/
+venv/
+
+# Temporary and log files
+*.tmp
+*.log
+*.bak
+*.old
+
+# LaTeX and Lean build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+.lake/
+build/
+
+# Working notes stay private until the submission deadline. A question that has
+# to be new is the valuable part of an entry, and publishing it early hands it
+# to every other team. What is submitted is committed at the deadline.
+private/
+
+# Video masters are large and are linked rather than stored.
+*.mp4
+*.mov
+*.wav
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+*.7z

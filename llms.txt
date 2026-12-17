@@ -1,0 +1,40 @@
+# Understanding Challenge, Season 1
+
+> Understanding Challenge, Season 1. Explain why a known result is true, then
+> find a new question that grows out of the idea. A worked rehearsal on one
+> picture proof, checked in exact arithmetic and in Lean 4, with a checker and
+> templates for the entry, for the SAIR Foundation competition.
+
+Author: Amey Thakur, ORCID 0000-0001-5644-1575
+Licence: CC BY 4.0, attribution required
+Repository created: 16 December 2026
+
+## What is in this repository
+
+- docs, 6 files
+- entry, 6 files
+- rehearsal, 3 files
+- src, 8 files
+- tests, 4 files
+
+## Status
+
+- Team AMEY, UCS01-T00001, registered
+- Problem list published 10 January 2027, choices final 20 January 2027
+- Submission deadline 5 March 2027, results 31 March 2027
+- The rehearsal is known mathematics and is not an entry
+
+## Subject terms
+
+competition, hugging-face, law-of-cosines, lean4,
+mathematical-exposition, mathematical-proof, mathematics, novelty,
+proof, pythagorean-theorem, sair, sair-foundation,
+science-communication, susquehanna, theorem-proving,
+understanding-challenge
+
+## Where this sits
+
+- This repository: https://github.com/Amey-Thakur/SAIR-UNDERSTANDING-CHALLENGE
+- Project page: https://competition.sair.foundation/competitions/understanding-challenge-s1/overview
+- Author: https://github.com/Amey-Thakur
+- Research notes and reflections: https://amey-thakur.github.io/

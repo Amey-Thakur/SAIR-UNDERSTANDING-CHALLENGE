@@ -1,0 +1,71 @@
+% ==============================================================================
+% File: main.tex
+% Description: The written report, at most ten pages. The order follows the two
+%   things the challenge asks for, understanding and then discovery, so that a
+%   judge can find each claim and check it. The todo macro marks text that is
+%   not written yet, and src/harness/check_entry.py refuses a report that still
+%   holds one.
+% Usage: tectonic main.tex
+% ==============================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=SairBurgundy]{hyperref}
+
+\definecolor{SairBurgundy}{HTML}{340825}
+\newcommand{\todo}[1]{\textcolor{gray}{[#1]}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+
+\title{\todo{Title of the entry}}
+\author{Amey Thakur\\
+  \small ORCID \href{https://orcid.org/0000-0001-5644-1575}{0000-0001-5644-1575}\\
+  \small Understanding Challenge, Season 1, team AMEY, UCS01-T00001}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\todo{The result, the idea that makes it true, the question that idea
+opens, and what was found.}
+\end{abstract}
+
+\section{The result}
+\todo{The statement, exactly as the problem page gives it, and the known proofs
+this report starts from.}
+
+\section{Why it is true}
+\subsection{The key idea}
+\todo{One idea, stated so that it could be used without the rest of the proof.}
+
+\subsection{The hardest step}
+\todo{The step a reader is most likely to accept without seeing, why it works,
+and an example where its hypothesis fails and the conclusion fails with it.}
+
+\section{What comes next}
+\subsection{The question}
+\todo{The question, how it comes out of the idea in Section 2, and what was
+already known about it.}
+
+\subsection{What was found}
+\todo{An answer, a special case, or evidence. Each claim is labelled as proved,
+computed or conjectured.}
+
+\section{What is not claimed}
+\todo{Where the argument stops.}
+
+\section*{Tools used}
+\todo{How AI and other tools were used, taken from tools-used.md.}
+
+\section*{Checking this report}
+\todo{Where the code, the data and any Lean files are, and the command that
+repeats each computation.}
+
+\end{document}

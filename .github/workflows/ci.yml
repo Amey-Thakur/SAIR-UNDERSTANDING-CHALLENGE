@@ -1,0 +1,143 @@
+## Name: ci.yml
+## Purpose: Check the four things this repository asserts: that the geometry is
+##   exact, that the algebra is proved, that the report builds within its page
+##   limit, and that the entry breaks no rule.
+## Description: The entry is checked as a process, since the exit code is what
+##   anybody submitting reads, and it is also checked without --draft, to show
+##   that an unfinished entry is refused rather than waved through. The Lean
+##   job fails on a gap and on any axiom outside the three Lean itself rests
+##   on. Third-party actions are pinned to commit SHAs, Tectonic to a release
+##   and its digest, and Lean to rehearsal/lean/lean-toolchain.
+## Tech Stack: GitHub Actions, Python, Lean 4, Tectonic
+## License: CC BY 4.0
+## Authors: Amey Thakur (https://github.com/Amey-Thakur)
+## Date: 2026-12-16
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "entry/**"
+      - "rehearsal/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "entry/**"
+      - "rehearsal/**"
+      - ".github/workflows/ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: The suite
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pytest, and pypdf for the page count
+        run: python -m pip install --disable-pip-version-check pytest pypdf
+      - name: Run the suite
+        run: python -m pytest tests -q
+      - name: The picture, with every length exact
+        run: python -m src.picture.turns
+
+  algebra:
+    name: The algebra is proved
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh -o elan-init.sh \
+            || curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Check the file
+        working-directory: rehearsal/lean
+        run: |
+          set -o pipefail
+          lean --version
+          lean Rearrangement.lean 2>&1 | tee check.log
+
+      - name: No gap, and no axiom beyond Lean's own three
+        working-directory: rehearsal/lean
+        run: |
+          python3 - <<'PY'
+          import re
+          log = open("check.log", encoding="utf-8").read()
+          assert "sorry" not in log, "a statement is unproved"
+          found = re.findall(r"'([\w.]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", log)
+          names = {name for name, _ in found}
+          want = {f"Rearrangement.{n}" for n in ("square", "triangle", "hexagon")}
+          assert names == want, f"the axiom report covers {sorted(names)}"
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, axioms in found:
+              used = {a.strip() for a in axioms.split(",") if a.strip()}
+              assert used <= allowed, f"{name} uses {sorted(used - allowed)}"
+              print(name, "rests on", ", ".join(sorted(used)) or "no axioms")
+          PY
+
+  entry:
+    name: The entry breaks no rule
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install Tectonic and pypdf
+        env:
+          URL: https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz
+          SHA256: 8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7
+        run: |
+          curl -sSfL "$URL" -o tectonic.tar.gz
+          echo "$SHA256  tectonic.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/bin"
+          tar -xzf tectonic.tar.gz -C "$HOME/bin"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          python -m pip install --disable-pip-version-check pypdf
+
+      - name: Build the report
+        working-directory: entry/report
+        run: tectonic main.tex
+
+      - name: Check the entry as it stands
+        run: |
+          set -o pipefail
+          python -m src.harness.check_entry entry --draft | tee entry.log
+          grep -E "ok +published +report is [0-9]+ pages, limit 10" entry.log
+
+      - name: The narration fits its sections
+        run: python -m src.harness.time_script entry/script.md
+
+      - name: An entry with an unmet rule is refused
+        run: |
+          python - <<'PY'
+          import json, pathlib, shutil
+          shutil.copytree("entry", "/tmp/entry")
+          p = pathlib.Path("/tmp/entry/entry.json")
+          d = json.loads(p.read_text())
+          d["team"]["members"] = ["A", "B", "C", "D", "E"]
+          p.write_text(json.dumps(d))
+          PY
+          set +e
+          python -m src.harness.check_entry /tmp/entry --draft
+          test $? -eq 1

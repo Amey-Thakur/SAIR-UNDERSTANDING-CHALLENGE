@@ -1,0 +1,34 @@
+{
+  "competition": "understanding-challenge-s1",
+  "team": {
+    "name": "AMEY",
+    "number": "UCS01-T00001",
+    "members": ["Amey Thakur"]
+  },
+  "problem": {
+    "id": null,
+    "title": null,
+    "selected_on": null
+  },
+  "understand": {
+    "key_idea": null,
+    "hardest_step": null
+  },
+  "discover": {
+    "question": null,
+    "reached": null,
+    "new_because": null
+  },
+  "video": {
+    "file": null,
+    "url": null,
+    "narrated_by_the_team": null
+  },
+  "report": {
+    "source": "report/main.tex",
+    "pdf": "report/main.pdf"
+  },
+  "lean": {
+    "path": null
+  }
+}

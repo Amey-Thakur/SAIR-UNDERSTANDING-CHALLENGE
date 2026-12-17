@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this Understanding Challenge work, please cite it as below."
+authors:
+- family-names: "Thakur"
+  given-names: "Amey"
+  orcid: "https://orcid.org/0000-0001-5644-1575"
+title: "SAIR Understanding Challenge, Season 1: Why a Known Result Is True, and What Comes Next"
+version: 1.0.0
+date-released: 2026-12-16
+url: "https://github.com/Amey-Thakur/SAIR-UNDERSTANDING-CHALLENGE"
+repository-code: "https://github.com/Amey-Thakur/SAIR-UNDERSTANDING-CHALLENGE"
+license: CC-BY-4.0
+keywords:
+  - mathematical understanding
+  - mathematical exposition
+  - proof
+  - lean 4
+  - law of cosines
+  - pythagorean theorem
+identifiers:
+  - type: other
+    value: "2026-12-16"
+    description: "Date this repository was created on GitHub."
